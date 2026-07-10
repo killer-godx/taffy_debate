@@ -11,8 +11,8 @@
   - 交互式终端对话（`interactive_chat`）
 - **`run_debate` 函数**：创建「大菲」「小菲」两个 Agent，围绕一条开场触发语交替发言，模拟 V 圈对骂联动直播。
 - **内置两套系统提示词**：
-  - `TAFFY_SYSTEM_PROMPT`：塔菲基础人设（第三人称 RP、厂妹土味气质、粉丝关系等）
-  - `TAFFY_ROASTER_PROMPT`：基础人设 + V 圈对骂任务规则（嘲讽攻击、简短有力、全程第三人称）
+  - `TAFFY_SYSTEM_PROMPT`：小唐人人设
+  - `TAFFY_ROASTER_PROMPT`：暴力攻击人设
 
 ## 环境要求
 
@@ -26,7 +26,7 @@ API Key 与端点均已作为常量写在文件顶部，开箱即用：
 ```python
 API_BASE_URL = "https://ws-gwh89bcxtb2yxarp.cn-beijing.maas.aliyuncs.com/compatible-mode/v1"
 DEFAULT_MODEL = "qwen3.6-flash"
-API_KEY = "sk-ws-..."  # 已内置
+API_KEY = "填自己的"
 ```
 
 > 如需更换 Key 或端点，直接修改文件顶部的 `API_KEY` / `API_BASE_URL` 常量即可，无需设置环境变量。
@@ -90,13 +90,4 @@ agent.interactive_chat()
 | `DEBATE_ROUNDS` | `6` | 对骂轮数 |
 | `SPEAK_INTERVAL` | `2` | 每轮发言间隔秒数 |
 
-## 工作原理
 
-对骂演练通过**共享对话历史**串联两个 Agent：
-
-1. 用开场触发语启动，交给当前发言 Agent。
-2. Agent 调用 `ask(message, shared_history)`，内部先用 `shared_history` 覆盖本地历史，再追加本轮输入，调用模型生成回复。
-3. 回复生成后，把本轮「用户输入 + 模型回复」追加回 `shared_history`，并按 `SHARED_HISTORY_LIMIT` 截断。
-4. 切换发言方，把上一轮回复作为下一轮输入，循环 `DEBATE_ROUNDS` 次。
-
-> 两个 Agent 使用相同的 `TAFFY_ROASTER_PROMPT`，因此都会以「塔菲」自居去攻击「对面」，形成自我对骂的直播效果。
