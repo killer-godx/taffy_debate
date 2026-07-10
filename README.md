@@ -1,3 +1,4 @@
+![Uploading taffy.gif…]()
 # taffy_agent.py
 
 基于阿里云百炼（兼容 OpenAI 接口）实现的「永雏塔菲」Agent，可让大菲小菲相互对骂，还有与塔菲对话功能。
